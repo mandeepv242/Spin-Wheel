@@ -1,0 +1,5 @@
+{
+  "name": "Game Hub Wheel",
+  "description": "An interactive arcade-style spin-the-wheel hub connecting to multiple external games with a global leaderboard system.",
+  "requestFramePermissions": []
+}
