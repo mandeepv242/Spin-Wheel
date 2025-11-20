@@ -3,10 +3,11 @@ import Wheel from './components/Wheel';
 import ProbabilityModal from './components/ProbabilityModal';
 import RedirectOverlay from './components/RedirectOverlay';
 import GameFrame from './components/GameFrame';
+import GamesListModal from './components/GamesListModal';
 import { Game, ModalType, SoundSettings } from './types';
 import { DEFAULT_GAMES } from './constants';
 import { audioManager } from './utils/sound';
-import { Volume2, VolumeX, Play, BookOpen } from 'lucide-react';
+import { Volume2, VolumeX, Play, BookOpen, Gamepad2 } from 'lucide-react';
 
 const App: React.FC = () => {
   // State
@@ -77,6 +78,11 @@ const App: React.FC = () => {
     }
   };
 
+  const handleDirectPlay = (game: Game) => {
+    setActiveModal(ModalType.NONE);
+    setActiveGame(game);
+  };
+
   // If playing a game, render the GameFrame overlay
   if (activeGame) {
     return <GameFrame game={activeGame} onBack={() => setActiveGame(null)} />;
@@ -129,15 +135,27 @@ const App: React.FC = () => {
               </p>
             </div>
 
-            <button 
-              onClick={() => setActiveModal(ModalType.PROBABILITY)}
-              className="flex items-center gap-3 px-8 py-4 bg-slate-800/80 border border-neon-pink rounded-lg hover:bg-slate-700 hover:shadow-[0_0_20px_rgba(188,19,254,0.4)] transition-all group w-fit cursor-pointer"
-            >
-              <div className="bg-neon-pink p-1 rounded text-black">
-                <BookOpen size={20} />
-              </div>
-              <span className="font-orbitron font-bold text-lg tracking-wide">MORE ABOUT</span>
-            </button>
+            <div className="flex flex-wrap gap-4 justify-center md:justify-start">
+              <button 
+                onClick={() => setActiveModal(ModalType.PROBABILITY)}
+                className="flex items-center gap-3 px-6 py-4 bg-slate-800/80 border border-neon-pink rounded-lg hover:bg-slate-700 hover:shadow-[0_0_20px_rgba(188,19,254,0.4)] transition-all group w-fit cursor-pointer"
+              >
+                <div className="bg-neon-pink p-1 rounded text-black">
+                  <BookOpen size={20} />
+                </div>
+                <span className="font-orbitron font-bold text-lg tracking-wide">MORE ABOUT</span>
+              </button>
+
+              <button 
+                onClick={() => setActiveModal(ModalType.GAMES)}
+                className="flex items-center gap-3 px-6 py-4 bg-slate-800/80 border border-neon-blue rounded-lg hover:bg-slate-700 hover:shadow-[0_0_20px_rgba(0,243,255,0.4)] transition-all group w-fit cursor-pointer"
+              >
+                <div className="bg-neon-blue p-1 rounded text-black">
+                  <Gamepad2 size={20} />
+                </div>
+                <span className="font-orbitron font-bold text-lg tracking-wide">ALL GAMES</span>
+              </button>
+            </div>
           </div>
 
           {/* Right Panel: The Wheel */}
@@ -193,6 +211,14 @@ const App: React.FC = () => {
       
       {activeModal === ModalType.PROBABILITY && (
         <ProbabilityModal onClose={() => setActiveModal(ModalType.NONE)} />
+      )}
+
+      {activeModal === ModalType.GAMES && (
+        <GamesListModal 
+          games={games} 
+          onClose={() => setActiveModal(ModalType.NONE)}
+          onPlay={handleDirectPlay}
+        />
       )}
 
       {/* Minimal Footer */}

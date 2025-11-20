@@ -28,11 +28,16 @@
             },
             animation: {
               'glow-pulse': 'glow-pulse 2s infinite',
+              'fade-in': 'fadeIn 0.3s ease-out forwards',
             },
             keyframes: {
               'glow-pulse': {
                 '0%, 100%': { boxShadow: '0 0 10px #00f3ff, 0 0 20px #00f3ff' },
                 '50%': { boxShadow: '0 0 20px #bc13fe, 0 0 40px #bc13fe' },
+              },
+              fadeIn: {
+                '0%': { opacity: '0', transform: 'scale(0.95)' },
+                '100%': { opacity: '1', transform: 'scale(1)' },
               }
             }
           },
@@ -67,7 +72,8 @@
     "react": "https://aistudiocdn.com/react@^19.2.0",
     "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
     "lucide-react": "https://aistudiocdn.com/lucide-react@^0.554.0",
-    "d3-shape": "https://aistudiocdn.com/d3-shape@^3.2.0"
+    "d3-shape": "https://aistudiocdn.com/d3-shape@^3.2.0",
+    "d3-path": "https://aistudiocdn.com/d3-path@^3.1.0"
   }
 }
 </script>

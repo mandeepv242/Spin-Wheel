@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-import * as d3 from 'd3-shape';
+import { pie as d3Pie, arc as d3Arc } from 'd3-shape';
 import { Game, WheelProps } from '../types';
 import { audioManager } from '../utils/sound';
 import { Gamepad2, Car, Rocket, Puzzle, Ghost, Gem, Sword, Dice1 } from 'lucide-react';
@@ -19,14 +19,15 @@ const Wheel: React.FC<WheelProps> = ({ games, onSpinComplete, isSpinning, soundE
   const height = radius * 2;
 
   // D3 Pie generator
-  const pie = d3.pie<Game>()
+  const pie = d3Pie<Game>()
     .sort(null)
     .value(() => 1); // Equal slices
 
   const arcs = pie(games);
 
   // D3 Arc generator
-  const arcGenerator = d3.arc<d3.PieArcDatum<Game>>()
+  // Using <any> here prevents the need to import PieArcDatum type which can crash in some CDN environments
+  const arcGenerator = d3Arc<any>()
     .innerRadius(30)
     .outerRadius(radius - 10);
 

@@ -31,7 +31,7 @@ const RedirectOverlay: React.FC<RedirectOverlayProps> = ({ game, onCancel, onCom
   };
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 backdrop-blur-md p-4 animate-in fade-in duration-300">
+    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 backdrop-blur-md p-4 animate-fade-in">
       <div className="w-full max-w-md bg-arcade-panel border-2 border-neon-green rounded-2xl shadow-[0_0_100px_rgba(34,197,94,0.4)] p-8 text-center relative overflow-hidden">
         {/* Background Glow */}
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-neon-green/10 blur-3xl rounded-full animate-pulse"></div>
