@@ -1,55 +1,47 @@
 import { Game } from './types';
 
 // === CONFIGURATION ===
-// Default games set to Probability/Logic themes for Class XI A Stall
+// Default games for Class XI A Stall
 export const DEFAULT_GAMES: Game[] = [
   {
     id: '1',
-    name: 'Monty Hall Sim',
-    url: 'https://www.google.com/search?q=monty+hall+problem+simulator',
-    color: '#ef4444', // Red
-    description: 'The famous counter-intuitive probability puzzle.',
-    icon: 'Ghost'
+    name: 'Neon Mine',
+    url: 'https://neon-mine.vercel.app/',
+    color: '#06b6d4', // Cyan
+    description: 'Avoid the mines! Probability based risk assessment.',
+    icon: 'Gem'
   },
   {
     id: '2',
-    name: 'Minesweeper',
-    url: 'https://www.google.com/search?q=play+minesweeper',
-    color: '#3b82f6', // Blue
-    description: 'Calculate risk based on grid density.',
-    icon: 'Gem'
+    name: 'Guess that Num',
+    url: 'https://guess-the-num-liard.vercel.app/',
+    color: '#64748b', // Slate/Grey
+    description: 'Binary search strategy game.',
+    icon: 'Puzzle' 
   },
   {
     id: '3',
     name: 'Cup Shuffle',
-    url: 'https://www.google.com/search?q=play+shell+game',
-    color: '#a855f7', // Purple
-    description: 'Track the object visually or guess with 1/3 chance.',
-    icon: 'Puzzle'
+    url: 'https://shuffle-tau.vercel.app/',
+    color: '#22c55e', // Green
+    description: 'Track the object visually.',
+    icon: 'Ghost'
   },
   {
     id: '4',
-    name: 'Math Match',
-    url: 'https://www.google.com/search?q=nim+game+online',
-    color: '#f97316', // Orange
-    description: 'Add/Subtract 1-3 to reach target. Strategy game.',
-    icon: 'Calculator' // Using fallback logic for now, will default or need map update
+    name: 'Luck Trade',
+    url: 'https://updown-orpin.vercel.app/',
+    color: '#ec4899', // Pink
+    description: 'High or Low? Market trends.',
+    icon: 'Rocket'
   },
   {
     id: '5',
-    name: 'Dice Roll',
-    url: 'https://www.google.com/search?q=roll+a+die',
-    color: '#22c55e', // Green
-    description: 'Classic 1/6 probability.',
+    name: 'Treasure Roulette',
+    url: 'https://treasure-roulette.vercel.app/',
+    color: '#f59e0b', // Amber/Gold
+    description: 'Find the treasure.',
     icon: 'Dice1'
-  },
-  {
-    id: '6',
-    name: 'Coin Flip',
-    url: 'https://www.google.com/search?q=flip+a+coin',
-    color: '#eab308', // Yellow
-    description: 'The 50/50 chance scenario.',
-    icon: 'Rocket'
   }
 ];
 

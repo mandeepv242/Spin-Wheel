@@ -3,18 +3,16 @@ import Wheel from './components/Wheel';
 import ProbabilityModal from './components/ProbabilityModal';
 import RedirectOverlay from './components/RedirectOverlay';
 import GameFrame from './components/GameFrame';
-import GameManager from './components/GameManager';
 import { Game, ModalType, SoundSettings } from './types';
 import { DEFAULT_GAMES } from './constants';
 import { audioManager } from './utils/sound';
-import { Volume2, VolumeX, Play, BookOpen, Settings } from 'lucide-react';
+import { Volume2, VolumeX, Play, BookOpen } from 'lucide-react';
 
 const App: React.FC = () => {
   // State
-  const [games, setGames] = useState<Game[]>(() => {
-    const saved = localStorage.getItem('ghw_games');
-    return saved ? JSON.parse(saved) : DEFAULT_GAMES;
-  });
+  // We use DEFAULT_GAMES directly to ensure everyone sees the updated links
+  // ignoring localStorage for games to force the update across the web.
+  const [games] = useState<Game[]>(DEFAULT_GAMES);
   
   const [soundSettings, setSoundSettings] = useState<SoundSettings>(() => {
     const saved = localStorage.getItem('ghw_sound');
@@ -29,8 +27,7 @@ const App: React.FC = () => {
 
   // Persistence Effects
   useEffect(() => { localStorage.setItem('ghw_sound', JSON.stringify(soundSettings)); }, [soundSettings]);
-  useEffect(() => { localStorage.setItem('ghw_games', JSON.stringify(games)); }, [games]);
-
+  
   // Audio manager sync
   useEffect(() => {
     audioManager.setSfxEnabled(soundSettings.sfx);
@@ -80,14 +77,6 @@ const App: React.FC = () => {
     }
   };
 
-  const handleAddGame = (game: Game) => {
-    setGames(prev => [...prev, game]);
-  };
-
-  const handleRemoveGame = (id: string) => {
-    setGames(prev => prev.filter(g => g.id !== id));
-  };
-
   // If playing a game, render the GameFrame overlay
   if (activeGame) {
     return <GameFrame game={activeGame} onBack={() => setActiveGame(null)} />;
@@ -102,7 +91,7 @@ const App: React.FC = () => {
         <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] rounded-full bg-neon-pink/5 blur-[100px] animate-pulse delay-1000"></div>
       </div>
 
-      {/* Navbar / Header - Increased Z-Index to 50 to ensure clickability */}
+      {/* Navbar / Header */}
       <header className="relative z-50 flex items-center justify-between px-6 py-4 border-b border-white/5 bg-slate-900/80 backdrop-blur-md shrink-0 h-16">
         <div className="flex items-center gap-3">
            <div className="w-8 h-8 bg-gradient-to-br from-neon-pink to-purple-600 rounded rotate-12 flex items-center justify-center shadow-[0_0_10px_#bc13fe]">
@@ -120,13 +109,6 @@ const App: React.FC = () => {
             title="Toggle Sound"
           >
             {soundSettings.sfx ? <Volume2 className="text-neon-blue" /> : <VolumeX className="text-gray-500" />}
-          </button>
-          <button 
-            onClick={() => setActiveModal(ModalType.GAMES)} 
-            className="p-2 rounded-full hover:bg-white/10 transition-colors cursor-pointer"
-            title="Edit Wheel Links"
-          >
-            <Settings className="text-gray-400 hover:text-neon-pink transition-colors" />
           </button>
         </div>
       </header>
@@ -149,7 +131,7 @@ const App: React.FC = () => {
 
             <button 
               onClick={() => setActiveModal(ModalType.PROBABILITY)}
-              className="flex items-center gap-3 px-8 py-4 bg-slate-800/80 border border-neon-pink rounded-lg hover:bg-slate-700 hover:shadow-[0_0_20px_rgba(188,19,254,0.4)] transition-all group w-fit"
+              className="flex items-center gap-3 px-8 py-4 bg-slate-800/80 border border-neon-pink rounded-lg hover:bg-slate-700 hover:shadow-[0_0_20px_rgba(188,19,254,0.4)] transition-all group w-fit cursor-pointer"
             >
               <div className="bg-neon-pink p-1 rounded text-black">
                 <BookOpen size={20} />
@@ -183,7 +165,7 @@ const App: React.FC = () => {
                     text-slate-900 
                     transition-all duration-300
                     disabled:opacity-50 disabled:cursor-not-allowed
-                    ${isSpinning ? 'scale-95 grayscale' : 'hover:scale-105'}
+                    ${isSpinning ? 'scale-95 grayscale' : 'hover:scale-105 cursor-pointer'}
                   `}
                 >
                   <div className="absolute inset-0 bg-gradient-to-r from-neon-blue to-neon-pink rounded skew-x-[-12deg] shadow-[0_0_30px_rgba(0,243,255,0.5)] group-hover:shadow-[0_0_50px_rgba(0,243,255,0.8)] transition-shadow"></div>
@@ -211,15 +193,6 @@ const App: React.FC = () => {
       
       {activeModal === ModalType.PROBABILITY && (
         <ProbabilityModal onClose={() => setActiveModal(ModalType.NONE)} />
-      )}
-
-      {activeModal === ModalType.GAMES && (
-        <GameManager 
-          games={games}
-          onAddGame={handleAddGame}
-          onRemoveGame={handleRemoveGame}
-          onClose={() => setActiveModal(ModalType.NONE)}
-        />
       )}
 
       {/* Minimal Footer */}

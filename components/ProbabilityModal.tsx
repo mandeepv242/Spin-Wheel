@@ -18,7 +18,7 @@ const ProbabilityModal: React.FC<ProbabilityModalProps> = ({ onClose }) => {
           </div>
           <button 
             onClick={onClose}
-            className="text-gray-400 hover:text-white transition-colors text-2xl"
+            className="text-gray-400 hover:text-white transition-colors text-2xl cursor-pointer"
           >
             ✕
           </button>
@@ -27,81 +27,78 @@ const ProbabilityModal: React.FC<ProbabilityModalProps> = ({ onClose }) => {
         {/* Content */}
         <div className="overflow-y-auto p-6 grid grid-cols-1 md:grid-cols-2 gap-6 font-rajdhani text-gray-300">
           
-          {/* Math Match */}
+          {/* Guess that Num */}
           <div className="bg-slate-900/50 p-5 rounded-lg border border-white/5 hover:border-orange-500/30 transition-colors">
             <h3 className="text-xl font-bold text-orange-500 mb-3 flex items-center gap-2">
-              <Calculator size={20} /> Math Match (Game Theory)
+              <Calculator size={20} /> Guess that Num
             </h3>
             <p className="mb-3">
-              A strategic "Nim" style game. Players take turns adding or subtracting numbers <strong>1 to 3</strong> to reach a secret target number.
+              A number guessing game that demonstrates the efficiency of <strong>Binary Search</strong>.
             </p>
             <div className="bg-black/40 p-3 rounded text-sm font-mono text-orange-200 mb-2">
-              Strategy: Backward Induction
+              Optimal Strategy: Halving
             </div>
             <p className="text-sm text-gray-400">
-              To win, you must leave your opponent at a number where any valid move forces them into a losing position. Since the step range is 1-3, if you can end your turn on a multiple of 4 (the "magic number"), you can force a win regardless of what they play.
+              By constantly guessing the middle number of the remaining range, you eliminate half of the possibilities with every guess, finding the target in O(log n) steps.
             </p>
           </div>
 
-          {/* Monty Hall */}
+          {/* Luck Trade */}
           <div className="bg-slate-900/50 p-5 rounded-lg border border-white/5 hover:border-neon-pink/30 transition-colors">
             <h3 className="text-xl font-bold text-neon-pink mb-3 flex items-center gap-2">
-              <HelpCircle size={20} /> The Monty Hall Problem
+              <HelpCircle size={20} /> Luck Trade (Up/Down)
             </h3>
             <p className="mb-3">
-              A counter-intuitive probability puzzle. You pick 1 of 3 doors (1/3 chance). The host opens a losing door from the remaining two.
+              Predicting market trends or random walks.
             </p>
             <div className="bg-black/40 p-3 rounded text-sm font-mono text-green-400 mb-2">
-              Should you switch? YES.
+              Probability: 50% (Independent)
             </div>
-            <ul className="list-disc list-inside text-sm space-y-1 text-gray-400">
-              <li>Sticking = 1/3 chance of winning.</li>
-              <li>Switching = 2/3 chance of winning.</li>
-            </ul>
+            <p className="text-sm text-gray-400">
+              In a truly random walk, past performance does not predict future results (Gambler's Fallacy). Each 'Up' or 'Down' is an independent 50/50 event.
+            </p>
           </div>
 
-          {/* Minesweeper */}
+          {/* Neon Mine */}
           <div className="bg-slate-900/50 p-5 rounded-lg border border-white/5 hover:border-neon-blue/30 transition-colors">
             <h3 className="text-xl font-bold text-neon-blue mb-3 flex items-center gap-2">
-              <Sigma size={20} /> Minesweeper Logic
+              <Sigma size={20} /> Neon Mine Logic
             </h3>
             <p className="mb-3">
-              Minesweeper is a game of deductive reasoning and probability management.
+              Based on Minesweeper, this is a game of deductive reasoning and probability management.
             </p>
             <ul className="list-disc list-inside text-sm space-y-1 text-gray-400">
               <li><strong>P(Mine) = Remaining Mines / Unknown Squares</strong></li>
-              <li>Advanced play involves calculating probabilities for "ambiguous" patterns where logic alone cannot solve the board.</li>
+              <li>It requires calculating probabilities for "ambiguous" patterns where logic alone cannot solve the board.</li>
             </ul>
           </div>
 
           {/* Cup Shuffle */}
           <div className="bg-slate-900/50 p-5 rounded-lg border border-white/5 hover:border-neon-yellow/30 transition-colors">
             <h3 className="text-xl font-bold text-neon-yellow mb-3 flex items-center gap-2">
-              <Eye size={20} /> The Shell Game (Cup Shuffle)
+              <Eye size={20} /> Cup Shuffle
             </h3>
             <p className="mb-3">
-              Often a confidence trick, but mathematically a simple permutation problem.
+              A permutation tracking challenge.
             </p>
             <div className="bg-black/40 p-3 rounded text-sm font-mono text-yellow-200 mb-2">
               Base Probability: 1/3 (33.3%)
             </div>
             <p className="text-sm text-gray-400">
-              If the shuffle is truly random, your expected value is neutral only if the payout is 2:1.
+              If you lose track, your chance of guessing correctly resets to pure random chance (1 in 3).
             </p>
           </div>
 
-          {/* Wheel Mechanics */}
-          <div className="bg-slate-900/50 p-5 rounded-lg border border-white/5 hover:border-neon-green/30 transition-colors">
-            <h3 className="text-xl font-bold text-neon-green mb-3 flex items-center gap-2">
-              <Sigma size={20} /> Wheel Randomization
+          {/* Treasure Roulette */}
+          <div className="bg-slate-900/50 p-5 rounded-lg border border-white/5 hover:border-blue-400/30 transition-colors">
+            <h3 className="text-xl font-bold text-blue-400 mb-3 flex items-center gap-2">
+              <Sigma size={20} /> Treasure Roulette
             </h3>
             <p className="mb-3">
-              How do we ensure this wheel is fair?
+              Classic probability distribution.
             </p>
             <p className="text-sm text-gray-400">
-              We use <code className="text-white">Math.random()</code> (Pseudo-Random Number Generator). In a perfect circle of 360°, each game occupies exactly <code className="text-white">360 / N</code> degrees.
-              <br/><br/>
-              The probability of landing on any specific game is exactly <strong>1/N</strong>.
+              Demonstrates how outcomes are distributed over a set of possibilities. In a fair system, every treasure chest has an equal probability of being selected.
             </p>
           </div>
 
